@@ -2,6 +2,24 @@
 
 > **Aviso de privacidad y datos sintéticos:** Prototipo desarrollado para el reto de la Hackatón Estud-IA. Los archivos Excel de origen y la base de datos clínica están excluidos del repositorio (`.gitignore`). La demo pública (https://blissens-flow.vercel.app) opera únicamente con **datos sintéticos/anonimizados**.
 
+## Capturas de la aplicación (datos sintéticos)
+
+### Hoy toca contactar
+![Hoy toca contactar — cola priorizada con regla 3-7-15 (datos sintéticos)](docs/screenshots/01-hoy-toca-contactar.jpg)
+
+### Indicadores
+![Indicadores — KPIs de recuperación y ocupación (datos sintéticos)](docs/screenshots/02-indicadores.jpg)
+
+### Pacientes
+![Pacientes — listado y seguimiento por estado 3-7-15 (datos sintéticos)](docs/screenshots/03-pacientes.jpg)
+
+### Agenda libre
+![Agenda libre — cálculo semanal automático de huecos libres (datos sintéticos)](docs/screenshots/04-agenda-libre.jpg)
+
+### Campañas
+![Campañas — campañas de WhatsApp segmentadas con métricas (datos sintéticos)](docs/screenshots/05-campanas.jpg)
+
+
 Panel diario para la auxiliar administrativa de una clínica odontológica (prototipo Blissens Flow): lee la agenda exportada en Excel, detecta a los pacientes que se están perdiendo y arma la lista de contacto del día con la regla 3-7-15.
 
 ## Roles y secciones
