@@ -1,6 +1,8 @@
 # Blissens · Hoy toca contactar
 
-Panel diario para la auxiliar administrativa de Blissens Odontología: lee la agenda exportada en Excel, detecta a los pacientes que se están perdiendo y arma la lista de contacto del día con la regla 3-7-15.
+> **Aviso de privacidad y datos sintéticos:** Prototipo desarrollado para el reto de la Hackatón Estud-IA. Los archivos Excel de origen y la base de datos clínica están excluidos del repositorio (`.gitignore`). La demo pública (https://blissens-flow.vercel.app) opera únicamente con **datos sintéticos/anonimizados**.
+
+Panel diario para la auxiliar administrativa de una clínica odontológica (prototipo Blissens Flow): lee la agenda exportada en Excel, detecta a los pacientes que se están perdiendo y arma la lista de contacto del día con la regla 3-7-15.
 
 ## Roles y secciones
 
@@ -13,7 +15,7 @@ Cada persona entra a un **Inicio** propio: su foco del día, sus responsabilidad
 - **Campañas**: cuando el 3-7-15 no funcionó, el siguiente paso es una campaña de WhatsApp por segmento (sin respuesta tras 3-7-15, diagnóstico sin tratamiento, pausa, FLAIRES…) con mensaje personalizado, envío ahora o programado. Sin conexión, modo simulación; con WhatsApp Business Cloud API salen de verdad. Es la misma persona y el mismo canal que el seguimiento diario, por eso no es un rol aparte.
 - **Cargar agenda**: lee el Excel del software; las cancelaciones liberan su espacio en la agenda libre calculada.
 
-**Especialista** (Dra. Sara López, Dr. Juan Manuel Olarte) · que sus pacientes terminen el tratamiento
+**Especialista** (odontólogos / especialistas asignados) · que sus pacientes terminen el tratamiento
 - Ve **solo sus pacientes y su agenda libre** (gerencia le asigna su agenda en *Equipo*): tratamientos en pausa, diagnósticos sin iniciar, riesgo alto y a quién retomar primero. Deja notas para orientar a recepción.
 - **No contacta ni crea cupos**: su tiempo libre sale de su horario y sus citas, y recepción es quien escribe y agenda. Así no se duplica el trabajo ni aparecen cupos que nadie verificó.
 
@@ -31,8 +33,8 @@ ESTUD-IA/
 │   ├── auth/                 Better Auth: contraseña y Google; cuentas, roles y agenda del especialista
 │   ├── backend/blissens.db   la base SQLite compartida (en .gitignore: datos de pacientes)
 │   └── docs/                 ESQUEMA.md (qué es cada campo) y esquema.sql (generado)
-├── blissens-backend/         FastAPI + pandas + openpyxl: ETL de los Excel, reglas, permisos y API REST
-└── Archivos Blissens Odontologia/   los 4 Excel de la clínica (RUTA_DATOS_EXCEL del backend)
+├── blissens-backend/         (repositorio privado por protección de datos del reto) FastAPI + pandas + openpyxl: ETL de los Excel, reglas, permisos y API REST
+└── datos-excel/                    archivos Excel de entrada (excluidos del repositorio; datos sintéticos en demo)
 ```
 
 | Pieza | Qué hace |
@@ -69,7 +71,7 @@ La base la construye el **ETL del backend** desde los 4 Excel del software (885 
 
 - **Cargar agenda** (recepción) sube los Excel al backend (`POST /api/v1/ingesta/cargar-archivos`); en *Ajustes* se pueden releer desde la carpeta del servidor.
 - **Recargar no borra lo trabajado.** Se conservan contactos, notas, procesos anteriores, cupos, ofertas, envíos de campañas, pacientes agregados a mano, el especialista reasignado y el celular si el Excel nuevo no lo trae. Si un paciente tiene un evento nuevo (por ejemplo, volvió a cancelar), sus contactos pasan a "procesos anteriores" y empieza un 3-7-15 limpio.
-- `datos/` (en `.gitignore`) guarda `blissens_odontologia.db`, el modelo normalizado de origen, y respaldos de la base.
+- `datos/` (en `.gitignore`) guarda `blissens.db`, el modelo normalizado de origen, y respaldos de la base.
 
 Estructura y significado de cada campo: [`docs/ESQUEMA.md`](docs/ESQUEMA.md). `python scripts/esquema.py` regenera [`docs/esquema.sql`](docs/esquema.sql) desde la base.
 
